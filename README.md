@@ -4,6 +4,7 @@ A personal portfolio website for Harsh Tayde, a B.Tech Computer Science (AI/ML) 
 
 Built with plain HTML, CSS, and JavaScript. No frameworks, build steps, or dependencies required.
 
+Web Page link :- https://harsh-tayde.web.app/#
 ## Sections
 
 - **Hero** with an interactive network animation

@@ -6,8 +6,7 @@
       "**/.*",
       "**/node_modules/**",
       "**/*.log",
-      "README.md",
-      "profile image1.png"
+      "README.md"
     ],
     "rewrites": [
       {

@@ -1,196 +1,113 @@
 (() => {
   'use strict';
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
   const root = document.documentElement;
-  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(pointer: fine)').matches;
-  root.classList.add('js-on');
+  const header = document.querySelector('.header');
+  const nav = document.querySelector('#navigation');
+  const toggle = document.querySelector('.menu-toggle');
+  const progress = document.querySelector('.progress');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(max-width: 740px)');
+  const links = [...nav.querySelectorAll('a'), document.querySelector('.nav-cta')];
+  const destinations = links.map((link) => document.querySelector(link.hash));
+  root.classList.add('enhanced');
 
-  /* scroll progress bar and header state */
-  const bar = document.createElement('div');
-  bar.className = 'progress';
-  document.body.prepend(bar);
-  const header = $('.header');
-  let ticking = false;
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const max = root.scrollHeight - innerHeight;
-      bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-      header.classList.toggle('scrolled', scrollY > 24);
-      ticking = false;
-    });
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* headline: each line slides up from behind a mask */
-  const h1 = $('h1'), gr = h1 && $('span', h1);
-  if (h1 && gr) {
-    h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
-    const m1 = document.createElement('span'), l1 = document.createElement('span'), m2 = document.createElement('span');
-    m1.className = m2.className = 'mask';
-    l1.className = 'line';
-    m1.setAttribute('aria-hidden', 'true');
-    m2.setAttribute('aria-hidden', 'true');
-    l1.append(h1.firstChild);
-    m1.append(l1);
-    gr.classList.add('line', 'gr');
-    m2.append(gr);
-    h1.replaceChildren(m1, m2);
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   }
-  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('loaded')));
 
-  /* reveal on scroll, staggered by sibling position */
-  const targets = '.hero-copy>:not(h1),.hero-art,.section-label,.section h2,.project,.skill-grid article,.about-grid>div>p,.education>div,.footer-inner';
-  $$(targets).forEach(e => {
-    e.dataset.reveal = '';
-    e.style.setProperty('--d', [...e.parentNode.children].indexOf(e) * 90 + 'ms');
+  toggle.addEventListener('click', () => {
+    const open = !nav.classList.contains('open');
+    setMenu(open);
+    if (open) nav.querySelector('a').focus({ preventScroll: true });
   });
-
-  const countUp = el => {
-    const raw = el.textContent.trim(), to = parseInt(raw.replace(/,/g, ''), 10);
-    const pad = raw[0] === '0' ? raw.length : 0, comma = raw.includes(',');
-    if (rm || isNaN(to)) return;
-    const t0 = performance.now();
-    (function f(t) {
-      const p = Math.min((t - t0) / 1600, 1), v = Math.round(to * (1 - Math.pow(1 - p, 4)));
-      el.textContent = comma ? v.toLocaleString('en-US') : String(v).padStart(pad, '0');
-      if (p < 1) requestAnimationFrame(f);
-    })(t0);
-  };
-
-  const io = new IntersectionObserver(entries => entries.forEach(en => {
-    if (!en.isIntersecting) return;
-    const e = en.target, d = parseInt(e.style.getPropertyValue('--d') || 0, 10);
-    e.classList.add('is-in');
-    io.unobserve(e);
-    if (e.classList.contains('project')) $$('.mock-stats strong', e).forEach(countUp);
-    setTimeout(() => { e.removeAttribute('data-reveal'); e.style.removeProperty('--d'); }, 1500 + d);
-  }), { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
-  $$('[data-reveal]').forEach(e => io.observe(e));
-
-  /* dashboard mock: bars (a few flagged as anomalies) */
-  $$('.bars').forEach(b => {
-    for (let i = 0; i < 26; i++) {
-      const bar = document.createElement('i');
-      bar.style.setProperty('--h', 28 + Math.round(60 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.45))));
-      bar.style.setProperty('--i', i);
-      if ([6, 15, 21].includes(i)) bar.className = 'hot';
-      b.append(bar);
+  header.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!header.contains(event.target)) setMenu(false);
+  });
+  header.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      setMenu(false);
+      toggle.focus();
     }
   });
+  compact.addEventListener('change', () => setMenu(false));
 
-  /* network canvas */
-  const cv = $('#network');
-  if (cv) {
-    const x = cv.getContext('2d'), art = cv.parentElement, m = { x: -999, y: -999 };
-    let w, h, P = [], live = false, inView = false;
-    const draw = move => {
-      x.clearRect(0, 0, w, h);
-      if (move) for (const p of P) {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-      }
-      x.lineWidth = 1;
-      for (let i = 0; i < P.length; i++) {
-        const a = P[i];
-        for (let j = i + 1; j < P.length; j++) {
-          const b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 105) {
-            x.strokeStyle = `rgba(124,140,255,${0.4 * (1 - d / 105)})`;
-            x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
-          }
-        }
-        const dm = Math.hypot(a.x - m.x, a.y - m.y);
-        if (dm < 150) {
-          x.strokeStyle = `rgba(79,209,197,${0.7 * (1 - dm / 150)})`;
-          x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(m.x, m.y); x.stroke();
-        }
-        x.fillStyle = dm < 150 ? '#4fd1c5' : '#9aa7ff';
-        x.beginPath(); x.arc(a.x, a.y, a.r, 0, 7); x.fill();
-      }
-    };
-    const loop = () => { if (!live) return; draw(true); requestAnimationFrame(loop); };
-    const sync = () => {
-      const on = inView && !document.hidden && !rm;
-      if (on && !live) { live = true; loop(); } else if (!on) live = false;
-    };
-    const size = () => {
-      const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-      w = r.width; h = r.height;
-      cv.width = w * dpr; cv.height = h * dpr;
-      x.setTransform(dpr, 0, 0, dpr, 0, 0);
-      P = Array.from({ length: Math.round(w * h / 7500) }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4, r: 1 + Math.random() * 1.6
-      }));
-      draw(false);
-    };
-    new ResizeObserver(size).observe(cv);
-    new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }).observe(cv);
-    document.addEventListener('visibilitychange', sync);
-    art.addEventListener('pointermove', e => {
-      const r = cv.getBoundingClientRect();
-      m.x = e.clientX - r.left; m.y = e.clientY - r.top;
+  // Keep the reading position accurate for long sections and direct hash links.
+  let active = -1;
+  let frame = 0;
+  function updatePosition() {
+    const threshold = header.offsetHeight + Math.min(innerHeight * 0.23, 160);
+    const range = root.scrollHeight - innerHeight;
+    let current = 0;
+    destinations.forEach((section, index) => {
+      if (section.getBoundingClientRect().top <= threshold) current = index;
     });
-    art.addEventListener('pointerleave', () => { m.x = m.y = -999; });
+    if (range > 0 && scrollY >= range - 2) current = destinations.length - 1;
+    if (current !== active) {
+      links.forEach((link, index) => {
+        if (index === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      active = current;
+    }
+    progress.style.transform = `scaleX(${range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0})`;
+    frame = 0;
+  }
+  function schedulePosition() {
+    if (!frame) frame = requestAnimationFrame(updatePosition);
+  }
+  addEventListener('scroll', schedulePosition, { passive: true });
+  addEventListener('resize', schedulePosition);
+  new ResizeObserver(schedulePosition).observe(document.body);
+  updatePosition();
+
+  if (!motion.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.08 },
+    );
+    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
   }
 
-  /* card spotlight and gentle tilt */
-  const tilt = fine && !rm;
-  $$('.project,.skill-grid article,.education>div,.hero-art').forEach(c => {
-    const flat = c.matches('.education>div');
-    c.addEventListener('pointermove', e => {
-      const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      c.style.setProperty('--mx', px * 100 + '%');
-      c.style.setProperty('--my', py * 100 + '%');
-      if (tilt && !flat) c.style.transform = `perspective(900px) rotateX(${(0.5 - py) * 6}deg) rotateY(${(px - 0.5) * 8}deg) translateY(-4px)`;
-    });
-    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  const art = document.querySelector('.hero-art');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  art.addEventListener('pointermove', (event) => {
+    if (motion.matches || !finePointer.matches) return;
+    const box = art.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+    art.style.setProperty('--rx', `${-y * 13}deg`);
+    art.style.setProperty('--ry', `${x * 17}deg`);
+  });
+  art.addEventListener('pointerleave', () => {
+    art.style.removeProperty('--rx');
+    art.style.removeProperty('--ry');
   });
 
-  /* hero glow follows the pointer */
-  const hero = $('.hero');
-  if (hero && tilt) hero.addEventListener('pointermove', e => {
-    const r = hero.getBoundingClientRect();
-    hero.style.setProperty('--gx', e.clientX - r.left + 'px');
-    hero.style.setProperty('--gy', e.clientY - r.top + 'px');
+  const clock = document.querySelector('#local-time');
+  const formatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
   });
-
-  /* magnetic buttons */
-  if (tilt) $$('.button,.nav-cta').forEach(b => {
-    b.addEventListener('pointermove', e => {
-      const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px,${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
-    });
-    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-  });
-
-  /* active nav link while scrolling */
-  const links = $$('nav a');
-  const spy = new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  $$('main section').forEach(s => spy.observe(s));
-
-  /* smooth open and close for project details */
-  $$('details').forEach(d => {
-    const s = $('summary', d);
-    let anim;
-    s.addEventListener('click', e => {
-      if (rm) return;
-      e.preventDefault();
-      if (anim) anim.cancel();
-      const open = d.open, cs = getComputedStyle(d), start = d.offsetHeight;
-      const closed = s.offsetHeight + ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth'].reduce((n, k) => n + parseFloat(cs[k]), 0);
-      if (!open) d.open = true;
-      const end = open ? closed : d.offsetHeight;
-      anim = d.animate({ height: [start + 'px', end + 'px'] }, { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
-      anim.onfinish = () => { if (open) d.open = false; anim = null; };
-    });
-  });
+  function updateClock() {
+    clock.textContent = formatter.format(new Date()) + ' IST';
+  }
+  updateClock();
+  setInterval(updateClock, 15000);
 })();

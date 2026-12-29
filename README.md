@@ -9,12 +9,16 @@ From the repository root, run `python3 -m http.server 8000` and open `http://loc
 ## Structure
 
 - `index.html` contains the accessible page content, section anchors, project descriptions, repository links, and verified demos.
-- `style.css` defines the layout, design tokens, reusable card and button styles, and responsive and reduced-motion rules.
-- `main.js` handles the mobile menu, section indicator, scroll progress, reveal effects, pointer interaction, and Bengaluru clock.
-- `assets/` contains optimized project screenshots, the portrait, the rendered torus knot, the dated GitHub contribution calendar, and the locally hosted Space Grotesk font with its license.
+- `style.css` defines the layout, design tokens, card depth, button feedback, and responsive and reduced-motion rules.
+- `main.js` handles the mobile menu, section indicator, scroll progress, reveal effects, pointer interaction, Bengaluru clock, and GitHub calendar.
+- `assets/` contains optimized project screenshots, the portrait, the rendered torus knot, a fallback GitHub calendar, and the locally hosted Space Grotesk font with its license.
 
 ## Content maintenance
 
-Project previews were captured from the applications. The Java Lab preview uses an excerpt from the repository. The GitHub calendar is a local snapshot from the [public contribution calendar](https://github.com/users/harshtayde68-cyber/contributions). When refreshing it, update the total, date, alternative text, and SVG together. The profile link always leads to current activity.
+Add the `depth` class to a new card to give it the shared raised surface, pointer tilt, and reflection. Touchscreens and visitors who prefer reduced motion get the static surface without tilt. Keep the `reveal` class for the separate scroll entrance.
+
+Project previews were captured from the applications. The Java Lab preview uses an excerpt from the repository.
+
+The GitHub calendar reads the username from the profile link and fetches the past year of activity from the third-party [GitHub Contributions API](https://github-contributions-api.jogruber.de/v4/harshtayde68-cyber?y=last) on page load and every hour while the page stays open. The chart, count, date, and alternative text update together. No token or scheduled deployment is needed. If the feed fails, the page keeps the last successful result or the dated fallback in `index.html` and `assets/github-activity.svg`.
 
 Firebase Hosting serves the repository root using `firebase.json` and the project alias in `.firebaserc`. The existing pull-request workflow creates Hosting previews for same-repository pull requests.

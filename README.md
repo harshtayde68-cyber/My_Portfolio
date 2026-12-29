@@ -1,26 +1,64 @@
 # Harsh Tayde’s portfolio
 
-A static developer portfolio for Harsh Tayde, a B.Tech CSE (AI/ML) student at Bosscoder School of Technology in Bengaluru. [Visit the portfolio](https://harsh-tayde.web.app/).
+[Visit the portfolio](https://harsh-tayde.web.app/) · [GitHub](https://github.com/harshtayde68-cyber) · [LinkedIn](https://www.linkedin.com/in/harsh-tayde-b351b2410/) · [Email](mailto:harshtayde68@gmail.com)
+
+I’m Harsh, a computer science student specializing in AI and machine learning at Bosscoder School of Technology in Bengaluru. This is where I share my frontend projects, hackathon work, and Java exercises.
+
+I built the portfolio with **HTML, CSS, and vanilla JavaScript**. It runs directly from the repository with no package installation or build step.
+
+[![Portfolio homepage with Harsh’s introduction and portrait framed by a silver torus knot](.github/portfolio-preview.jpg)](https://harsh-tayde.web.app/)
+
+## Selected projects
+
+| Project and source | What it does | Demo |
+| --- | --- | --- |
+| [LogMind AI](https://github.com/harshtayde68-cyber/LogMind-Ai) | Groups related incidents and matches them with past solutions. I built the dashboard and log upload interface for the hackathon prototype. | [Open LogMind](https://logmind-ai.web.app/) |
+| [TravelMate](https://github.com/harshtayde68-cyber/TravelMate) | Combines destination discovery, local guides, and an AI trip planner in our team’s Tripzy app. | [Open Tripzy](https://tripzy-travelmate.onrender.com/) |
+| [FIZZL Tilt Board](https://github.com/harshtayde68-cyber/FIZZL-Tilt_Board) | Lets you guide a marble through 20 mazes with phone tilt, a gamepad, or a keyboard. | [Play FIZZL](https://board12-five.vercel.app/) |
+| [Aster](https://github.com/harshtayde68-cyber/Aster) | Visualizes a fictional digital asset portfolio with interactive charts. | — |
+| [StudentPay](https://github.com/harshtayde68-cyber/StudentPay-_Student_expense_tracker) | Tracks purchases, monthly budgets, and weekly spending. | [Open StudentPay](https://studentpay-2326.web.app/) |
+| [Java Lab](https://github.com/harshtayde68-cyber/JAVA_LAB) | Collects Java exercises on stacks, string reversal, and balanced brackets. | — |
 
 ## Run locally
 
-From the repository root, run `python3 -m http.server 8000` and open `http://localhost:8000/`. To test with Firebase Hosting, run `firebase emulators:start --only hosting` and use the address printed by the CLI. The site has no build step or package dependencies.
+Use Git and Python 3. If you already have the repository open, run just the last command.
 
-## Structure
+```sh
+git clone https://github.com/harshtayde68-cyber/My_Portfolio.git
+cd My_Portfolio
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-- `index.html` contains the accessible page content, section anchors, project descriptions, repository links, and verified demos.
-- `style.css` defines the layout, design tokens, card depth, button feedback, and responsive and reduced-motion rules.
-- `main.js` handles the mobile menu, section indicator, scroll progress, reveal effects, pointer interaction, Bengaluru clock, and GitHub calendar.
-- `assets/` contains optimized project screenshots, the portrait, the rendered torus knot, a fallback GitHub calendar, and the locally hosted Space Grotesk font with its license.
+Open [127.0.0.1:8000](http://127.0.0.1:8000/). Refresh the browser after editing a file. Press **Ctrl+C** in the terminal to stop the server.
 
-## Content maintenance
+## How the site works
 
-Add the `depth` class to a new card to give it the shared raised surface, pointer tilt, and reflection. Touchscreens and visitors who prefer reduced motion get the static surface without tilt. Keep the `reveal` class for the separate scroll entrance.
+- Desktop cards tilt with the pointer, and a native SVG cursor shows “View ↗” over linked previews. Both effects turn off on touch devices and when visitors prefer reduced motion.
+- Certificate cards open a preview with a link to the original file. Press **Esc** to close it. Without JavaScript or dialog support, the original opens directly.
+- Visitors can start a Gmail draft, open their mail app, or copy the email address. If clipboard access fails, the page selects the address for manual copying.
 
-The desktop mouse cursor shows “View ↗” over linked previews. When changing a project URL, keep its preview link in sync with the live demo or, if no demo is available, the repository. The site uses the standard cursor for text, the certificate viewer, narrow screens, reduced motion, and forced colors.
+### GitHub contribution calendar
 
-Project previews were captured from the applications. The Java Lab preview uses an excerpt from the repository.
+[main.js](main.js) reads the username from the GitHub link in Achievements. It fetches the past year of activity from the third-party [GitHub Contributions API](https://github-contributions-api.jogruber.de/v4/harshtayde68-cyber?y=last) on page load and **every hour** while the page stays open. No token or scheduled deployment is required.
 
-The GitHub calendar reads the username from the profile link and fetches the past year of activity from the third-party [GitHub Contributions API](https://github-contributions-api.jogruber.de/v4/harshtayde68-cyber?y=last) on page load and every hour while the page stays open. The chart, count, date, and alternative text update together. No token or scheduled deployment is needed. If the feed fails, the page keeps the last successful result or the dated fallback in `index.html` and `assets/github-activity.svg`.
+The [bundled calendar](assets/github-activity.svg) and dated summary in [index.html](index.html) appear first. A successful refresh updates the chart, total, date, and alt text together. A failed refresh leaves the current display intact.
 
-Firebase Hosting serves the repository root using `firebase.json` and the project alias in `.firebaserc`. The existing pull-request workflow creates Hosting previews for same-repository pull requests.
+## Update the portfolio
+
+| Change | Where to edit |
+| --- | --- |
+| Add a project | Copy a `.project-grid` article in [index.html](index.html). Update its image, alt text, tags, and links. Link the preview to the demo if available, otherwise to the repository. |
+| Add a certificate | Place the preview and original in [assets/certificates](assets/certificates/). Copy a `.certificate` card and update its title, image source, and original file link. |
+| Replace the portrait | The homepage uses [profile image1.png](profile%20image1.png). Social sharing uses [assets/harsh-tayde.jpg](assets/harsh-tayde.jpg). |
+| Adjust the design | Edit the color and spacing variables in [style.css](style.css). The `depth` class adds the raised surface and tilt. The `reveal` class adds the scroll entrance. |
+| Change the email | Update the visible address, accessible label, Gmail recipient, and `mailto:` link in `#contact`. Update the email link at the top of this README too. |
+
+## Preview and deploy
+
+The [Firebase Hosting configuration](firebase.json) serves the repository root. Keep private files outside it. The default project in [.firebaserc](.firebaserc) is `harsh-tayde`.
+
+To test Hosting locally, run `firebase emulators:start --only hosting` with the Firebase CLI and open the URL it prints.
+
+Before opening a pull request, check the mobile menu, keyboard navigation, project links, and certificate previews. The [GitHub Actions workflow](.github/workflows/firebase-hosting-pull-request.yml) creates a preview for branches in this repository and skips forks.
+
+**Production deployment is manual.** A maintainer signed in to the Firebase CLI with access to `harsh-tayde` can publish the local files with `firebase deploy --only hosting`.

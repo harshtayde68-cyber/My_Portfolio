@@ -150,6 +150,17 @@
     canTilt.addEventListener('change', resetTilt);
   }
 
+  // The browser moves the cursor. Only clicks need an animation.
+  const ripple = document.querySelector('.cursor-ripple');
+  document.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !canTilt.matches || compact.matches || viewer.open) return;
+    ripple.style.translate = `${event.clientX}px ${event.clientY}px`;
+    ripple.animate([
+      { transform: 'translate(-50%, -50%) scale(0.25)', opacity: 1 },
+      { transform: 'translate(-50%, -50%) scale(2)', opacity: 0 },
+    ], { duration: 400, easing: 'ease-out' });
+  });
+
   const clock = document.querySelector('#local-time');
   const formatter = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Kolkata',

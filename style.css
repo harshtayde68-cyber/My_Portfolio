@@ -1157,6 +1157,43 @@ footer {
     scale: 1;
   }
 }
+/* Keep the dot and ring in one native cursor, independent of page animation. */
+.cursor-ripple {
+  display: none;
+}
+@media (min-width: 741px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html {
+    cursor: url('assets/cursor.svg') 16 16, auto;
+  }
+  :is(header, main, footer) :is(a, button, summary),
+  .email-options button {
+    cursor: url('assets/cursor-link.svg') 16 16, pointer;
+  }
+  main :is(a.preview, .certificate .preview) {
+    cursor: url('assets/cursor-view.svg') 32 46, pointer;
+  }
+  :is(p, h1, h2, h3, h4, .tags, .locale):not(a *) {
+    cursor: text;
+  }
+  dialog,
+  dialog::backdrop {
+    cursor: auto;
+  }
+  .cursor-ripple {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 110;
+    pointer-events: none;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0;
+  }
+}
+
 /* Individual transforms leave the pointer-controlled tilt intact. */
 @keyframes knot-spin {
   from {
@@ -1212,7 +1249,7 @@ footer {
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :is(.button, .social, .nav-cta):hover:not(:active) {
-    transform: perspective(300px) translateY(-2px) rotateX(6deg);
+    transform: perspective(300px) scale(1.035) rotateX(6deg);
   }
   .depth {
     --tilt: 6deg;

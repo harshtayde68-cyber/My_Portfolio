@@ -21,8 +21,15 @@
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Reserve the compact mobile header before the module graph loads.
+      document.documentElement.classList.add('enhanced');
+    </script>
     <link rel="stylesheet" href="style.css" />
-    <script type="module" src="./main.js"></script>
+    <link rel="modulepreload" href="./render.js" />
+    <link rel="modulepreload" href="./utils.js" />
+    <link rel="modulepreload" href="./projects.js" />
+    <script type="module" src="./main.js" onerror="document.documentElement.classList.remove('enhanced')"></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -141,13 +148,23 @@
             <div class="drawing" aria-hidden="true">
               <div class="orbit orbit-one"></div>
               <div class="orbit orbit-two"></div>
-              <img src="assets/torus-knot.webp" width="1152" height="1152" alt="" />
+              <img
+                src="assets/torus-knot.webp"
+                srcset="assets/torus-knot-720.webp 720w, assets/torus-knot.webp 1152w"
+                sizes="(max-width: 740px) min(79vw, 373px), min(43vw, 560px)"
+                width="1152"
+                height="1152"
+                fetchpriority="low"
+                alt=""
+              />
               <i class="cross c1"></i><i class="cross c2"></i><i class="cross c3"></i
               ><i class="cross c4"></i>
             </div>
             <div class="portrait">
               <img
-                src="profile%20image1.png"
+                src="assets/portrait-1087.webp"
+                srcset="assets/portrait-640.webp 640w, assets/portrait-1087.webp 1087w"
+                sizes="(max-width: 740px) min(82vw, 387px), min(45vw, 580px)"
                 alt="Harsh Tayde"
                 width="1087"
                 height="1447"
@@ -199,7 +216,12 @@
           <div class="certificate-grid">
             <a class="certificate project depth reveal" href="assets/certificates/ai-bootcamp.pdf" target="_blank" rel="noopener">
               <div class="preview">
-                <img src="assets/certificates/ai-bootcamp.png" alt="" width="1650" height="1167" loading="lazy" />
+                <img
+                  src="assets/certificates/ai-bootcamp.png"
+                  srcset="assets/certificates/ai-bootcamp-preview.webp 720w, assets/certificates/ai-bootcamp.png 1650w"
+                  sizes="(max-width: 740px) 62vw, 270px"
+                  alt="" width="1650" height="1167" loading="lazy"
+                />
               </div>
               <div class="certificate-info">
                 <p class="category">Completion · Dec 2026</p>
@@ -210,7 +232,12 @@
             </a>
             <a class="certificate project depth reveal" href="assets/certificates/ai-tools-workshop.pdf" target="_blank" rel="noopener">
               <div class="preview">
-                <img src="assets/certificates/ai-tools-workshop.png" alt="" width="1650" height="1100" loading="lazy" />
+                <img
+                  src="assets/certificates/ai-tools-workshop.png"
+                  srcset="assets/certificates/ai-tools-workshop-preview.webp 720w, assets/certificates/ai-tools-workshop.png 1650w"
+                  sizes="(max-width: 740px) 62vw, 270px"
+                  alt="" width="1650" height="1100" loading="lazy"
+                />
               </div>
               <div class="certificate-info">
                 <p class="category">Completion · Aug 2026</p>
@@ -221,7 +248,12 @@
             </a>
             <a class="certificate project depth reveal" href="assets/certificates/ideathon-2026.jpg" target="_blank" rel="noopener">
               <div class="preview">
-                <img src="assets/certificates/ideathon-2026.jpg" alt="" width="1507" height="1080" loading="lazy" />
+                <img
+                  src="assets/certificates/ideathon-2026.jpg"
+                  srcset="assets/certificates/ideathon-2026-preview.webp 720w, assets/certificates/ideathon-2026.jpg 1507w"
+                  sizes="(max-width: 740px) 62vw, 270px"
+                  alt="" width="1507" height="1080" loading="lazy"
+                />
               </div>
               <div class="certificate-info">
                 <p class="category">Participation · 2026</p>

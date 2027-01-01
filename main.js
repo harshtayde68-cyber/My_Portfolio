@@ -14,7 +14,6 @@ function init() {
   const compact = matchMedia('(max-width: 740px)');
   const links = [...nav.querySelectorAll('a'), document.querySelector('.nav-cta')];
   const destinations = links.map((link) => document.querySelector(link.hash));
-  root.classList.add('enhanced');
 
   function setMenu(open) {
     nav.classList.toggle('open', open);
@@ -74,6 +73,7 @@ function init() {
         event.preventDefault();
         title.textContent = card.querySelector('h4').textContent;
         image.alt = `Harsh Tayde’s certificate for ${title.textContent}`;
+        // Use the full-resolution fallback, even when the card displays a thumbnail.
         image.src = card.querySelector('img').src;
         original.href = card.href;
         viewer.showModal();
@@ -177,7 +177,7 @@ function init() {
 
   async function refreshCalendar() {
     try {
-      const response = await fetch(feed, { signal: AbortSignal.timeout(10000) });
+      const response = await fetch(feed, { priority: 'low', signal: AbortSignal.timeout(10000) });
       if (response.ok) renderCalendar((await response.json()).contributions);
     } catch {
       // Keep the dated snapshot or the last successful refresh.

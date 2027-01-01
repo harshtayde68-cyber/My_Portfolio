@@ -40,7 +40,7 @@ Open [127.0.0.1:8000](http://127.0.0.1:8000/). Use HTTP because browsers can blo
 [index.html](index.html) contains an empty `.project-grid`, the reusable `#project-card` template, and one entry point.
 
 ```html
-<script type="module" src="./main.js"></script>
+<script type="module" src="./main.js" onerror="document.documentElement.classList.remove('enhanced')"></script>
 ```
 
 | Module | Responsibility |
@@ -95,8 +95,8 @@ The [bundled calendar](assets/github-activity.svg) and dated summary in [index.h
 | Change | Where to edit |
 | --- | --- |
 | Add, remove, or reorder projects | Edit the `projects` array in [projects.js](projects.js) and reload. The grid follows the array order. |
-| Add a certificate | Place the preview and original in [assets/certificates](assets/certificates/). Copy a `.certificate` card and update its title, image source, and original file link. |
-| Replace the portrait | The homepage uses [profile image1.png](profile%20image1.png). Social sharing uses [assets/harsh-tayde.jpg](assets/harsh-tayde.jpg). |
+| Add a certificate | Copy a `.certificate` card. Update the title, original file link, full-resolution `src`, both `srcset` candidates, and image dimensions. Keep the images in [assets/certificates](assets/certificates/). |
+| Replace the portrait | Generate [640 px](assets/portrait-640.webp) and [1087 px](assets/portrait-1087.webp) WebP versions from the [source portrait](profile%20image1.png). Social sharing uses [assets/harsh-tayde.jpg](assets/harsh-tayde.jpg). |
 | Adjust the design | Edit the color and spacing variables in [style.css](style.css). The `depth` class adds the raised surface and tilt. The `reveal` class adds the scroll entrance. |
 | Change the email | Update the visible address, accessible label, Gmail recipient, and `mailto:` link in `#contact`. Update the email link at the top of this README too. |
 
@@ -115,6 +115,64 @@ Run the local server, open [Selected work](http://127.0.0.1:8000/#projects), and
 To demonstrate the data flow, temporarily remove the final object in `projects.js`, save, and refresh. Five cards should remain. Undo that edit, save, and refresh to restore Java Lab. No HTML edit is needed.
 
 On desktop, hover over cards, expand the contribution note, open a certificate and press **Esc**, then try **Copy email**. At 390 px wide, use the mobile menu to visit Projects and check the single-column layout. With reduced motion enabled, the cards should stay visible without tilt or entrance animations.
+
+## Core Web Vitals assessment
+
+On 1 January 2027, I compared the homepage at commit [`cb3dbef`](https://github.com/harshtayde68-cyber/My_Portfolio/commit/cb3dbef1279a427ad4f8b64c0baf595b404c5373) with the optimized version. Each column shows the median of three cold mobile Lighthouse navigations to `http://127.0.0.1:8000/`. The medians use the raw values before rounding.
+
+| Metric | Before | After |
+| --- | ---: | ---: |
+| Lighthouse performance | 75/100 | 98/100 |
+| Largest Contentful Paint (LCP) | 13.43 s | 2.33 s |
+| Interaction to Next Paint (INP), field | Unavailable | Unavailable |
+| Cumulative Layout Shift (CLS) | 0.058 | 0.000 |
+| First Contentful Paint (FCP) | 1.05 s | 1.05 s |
+| Total Blocking Time (TBT) | 0 ms | 0 ms |
+| Speed Index | 1.05 s | 1.05 s |
+| Total transfer during navigation | 2,869 KiB | 459 KiB |
+
+Download and open the [baseline HTML report](reports/lighthouse/before-2.report.html) and [final HTML report](reports/lighthouse/final-2.report.html) in a browser. Both show the run with the median LCP. [All six JSON reports](reports/lighthouse/) include the settings, individual timings, screenshots, and network requests. Firebase Hosting excludes this evidence from deployment.
+
+### Findings and changes
+
+- **Portrait and illustration.** The portrait was the LCP element in every run. The browser downloaded a 1,857,808-byte PNG even on mobile. Responsive WebP sources now serve a 66,902-byte portrait at the audited screen size and retain a larger option for denser screens. The decorative knot has a smaller 720 px option. The portrait keeps high priority while the knot and calendar fetch use low priority.
+- **Certificate previews.** Chrome fetched all three full-size images during the baseline despite native lazy loading. The cards now offer 720 px WebP previews. Each dialog uses the full-resolution image and keeps the original download link.
+- **Mobile layout.** Delaying the project module reproduced a header height change from 100 px to 65 px. A small script in the head now sets the compact layout before first paint. With scripts disabled the navigation stays expanded. The three imported modules also preload together so the browser can discover them without waiting for nested imports.
+- **Responsiveness.** FCP and Speed Index stayed within 1 ms of their baseline medians. TBT was zero in every run. The main bottleneck was image delivery. Existing animations, scroll handlers, CSS, font preload, lazy loading, and image dimensions remain in place.
+
+The first final trace ended while the external calendar request was pending. It completed in the next two runs and in a separate live browser test. The local calendar snapshot remains available during a refresh.
+
+### Lab results and field data
+
+Lighthouse simulated a mobile page load on a local server. Real visitors use different devices, networks, caches, and interaction patterns. A [field assessment](https://web.dev/articles/vitals) evaluates LCP, INP, and CLS at the 75th percentile of actual visits. The local score alone cannot establish a field pass.
+
+[TBT](https://web.dev/articles/tbt) is a lab diagnostic that adds up the portions of main-thread tasks beyond 50 ms during the measurement window after FCP. [INP](https://web.dev/articles/inp) measures how long clicks, taps, and keyboard interactions take to produce the next paint. A navigation audit has no suitable interaction sample. Zero TBT cannot establish an INP value.
+
+The public PageSpeed Insights API returned HTTP 429 during the field lookup. No verified field INP was available for comparison. After deployment, check the production URL in [PageSpeed Insights](https://pagespeed.web.dev/) for mobile Chrome UX Report data. Check whether the result covers the page or the whole origin and whether the reporting period includes the updated site.
+
+### Reproduce the audit
+
+1. Use Chrome, Python 3, and Node.js with npm. The recorded versions were Chrome 159.0.8154.113, Node 26.14.0, and Lighthouse 13.9.1. The portfolio itself has no build step.
+2. From the repository root, run `git worktree add --detach ../portfolio-baseline cb3dbef`. Serve that directory with `python3 -m http.server 8000 --bind 127.0.0.1 --directory ../portfolio-baseline`.
+3. In a second terminal at the repository root, run the following commands. They write fresh evidence outside the existing reports.
+
+```sh
+phase=before
+mkdir -p "../portfolio-audits/$phase"
+for run in 1 2 3; do
+  npx --yes lighthouse@13.9.1 http://127.0.0.1:8000/ \
+    --only-categories=performance --form-factor=mobile \
+    --throttling-method=simulate --chrome-flags="--headless" \
+    --output=json --output=html --output-path="../portfolio-audits/$phase/run-$run" --quiet
+done
+```
+
+4. Stop the baseline server with **Ctrl+C**. Serve the optimized repository with `python3 -m http.server 8000 --bind 127.0.0.1`. Repeat the block with `phase=final`.
+5. Confirm both sets use a 412 × 823 viewport, 1.75 device scale, 150 ms simulated RTT, 1,638.4 Kbps throughput, and 4× CPU slowdown. Compare the middle of the three values for each metric separately. Run-to-run variation is expected.
+
+### Browser verification
+
+Chrome checks covered all six cards, all 39 link destinations, mobile navigation, keyboard controls, hover effects, reduced motion, certificate dialogs, email copy and fallback, and the calendar. The layout and text matched the baseline at 390, 575, 768, and 1440 px. All four modules passed syntax checks and loaded without console errors.
 
 ## Preview and deploy
 

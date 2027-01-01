@@ -6,6 +6,7 @@
       "**/.*",
       "**/node_modules/**",
       "**/*.log",
+      "reports/lighthouse/**",
       "README.md"
     ],
     "rewrites": [

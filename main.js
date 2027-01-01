@@ -1,5 +1,9 @@
-(() => {
-  'use strict';
+import { renderCalendar, renderProjects } from './render.js';
+import { clampUnit, formatLocalTime } from './utils.js';
+
+function init() {
+  // Insert cards before registering scroll, reveal and pointer handlers.
+  renderProjects();
 
   const root = document.documentElement;
   const header = document.querySelector('.header');
@@ -99,7 +103,7 @@
       });
       active = current;
     }
-    progress.style.transform = `scaleX(${range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0})`;
+    progress.style.transform = `scaleX(${range > 0 ? clampUnit(scrollY / range) : 0})`;
     frame = 0;
   }
   function schedulePosition() {
@@ -141,8 +145,8 @@
         const box = surface.getBoundingClientRect();
         const x = (event.clientX - box.left) / box.width;
         const y = (event.clientY - box.top) / box.height;
-        surface.style.setProperty('--pointer-x', Math.max(0, Math.min(1, x)));
-        surface.style.setProperty('--pointer-y', Math.max(0, Math.min(1, y)));
+        surface.style.setProperty('--pointer-x', clampUnit(x));
+        surface.style.setProperty('--pointer-y', clampUnit(y));
       });
     });
     surface.addEventListener('pointerleave', resetTilt);
@@ -162,55 +166,14 @@
   });
 
   const clock = document.querySelector('#local-time');
-  const formatter = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Kolkata',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  });
   function updateClock() {
-    clock.textContent = formatter.format(new Date()) + ' IST';
+    clock.textContent = formatLocalTime(new Date());
   }
   updateClock();
   setInterval(updateClock, 15000);
 
-  const calendar = document.querySelector('.calendar');
   const profile = document.querySelector('.github-copy a').pathname.slice(1);
   const feed = `https://github-contributions-api.jogruber.de/v4/${profile}?y=last`;
-
-  function renderCalendar(days) {
-    if (!Array.isArray(days) || days.length < 365 || days.length > 372) return;
-
-    const colors = ['#23232d', '#44346a', '#7050a8', '#a87def', '#ceafff'];
-    const paths = colors.map(() => '');
-    const start = new Date(days[0].date);
-    const offset = start.getUTCDay();
-    let total = 0;
-
-    // Keep Sunday at the top and leave partial weeks unfilled.
-    for (const [index, { date, count, level }] of days.entries()) {
-      if (
-        Date.parse(date) !== start.getTime() + index * 86400000 ||
-        !Number.isSafeInteger(count) || count < 0 ||
-        !Number.isInteger(level) || level < 0 || level >= colors.length
-      ) return;
-      const cell = offset + index;
-      paths[level] += `M${Math.floor(cell / 7) * 10} ${(cell % 7) * 10}h8v8h-8z `;
-      total += count;
-    }
-
-    const width = Math.ceil((offset + days.length) / 7) * 10 - 2;
-    const chart = paths.map((path, level) => `<path fill="${colors[level]}" d="${path.trim()}"/>`).join('');
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} 68">${chart}</svg>`;
-    const ending = new Date(days.at(-1).date).toLocaleDateString('en-GB', {
-      day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-    });
-    const image = calendar.querySelector('img');
-    image.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
-    image.alt = `GitHub contribution calendar for the year ending ${ending}.`;
-    calendar.querySelector('strong').textContent = `${total} contribution${total === 1 ? '' : 's'}`;
-    calendar.querySelector('span').textContent = `Year ending ${ending}`;
-  }
 
   async function refreshCalendar() {
     try {
@@ -222,4 +185,6 @@
   }
   refreshCalendar();
   setInterval(refreshCalendar, 60 * 60 * 1000);
-})();
+}
+
+init();

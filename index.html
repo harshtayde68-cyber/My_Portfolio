@@ -22,7 +22,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
-    <script src="main.js" defer></script>
+    <script type="module" src="./main.js"></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -273,300 +273,37 @@
             >All repositories <svg class="icon" aria-hidden="true"><use href="#diagonal" /></svg
           ></a>
         </div>
-        <div class="project-grid">
+        <div class="project-grid"></div>
+        <template id="project-card">
           <article class="project depth reveal">
-            <a
-              class="preview logmind"
-              href="https://logmind-ai.web.app/"
-              target="_blank"
-              rel="noopener"
-              aria-label="View LogMind AI live demo"
-            >
+            <a class="preview" target="_blank" rel="noopener">
               <div class="screen">
-                <img
-                  src="assets/logmind.webp"
-                  width="1200"
-                  height="760"
-                  loading="lazy"
-                  decoding="async"
-                  alt="LogMind AI overview with incident counts and severity charts."
-                />
+                <img width="1200" height="760" loading="lazy" decoding="async" alt="" />
+              </div>
+              <div class="code-window" aria-hidden="true">
+                <div class="file-tab"></div>
+                <pre></pre>
               </div>
             </a>
             <div class="project-copy">
-              <p class="category">Incident analysis</p>
-              <h3>LogMind AI</h3>
-              <p>
-                A log-analysis workspace that groups incidents, prioritizes failures, and matches them
-                with past solutions.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>React</li>
-                <li>JavaScript</li>
-                <li>CSS</li>
-              </ul>
+              <p class="category"></p>
+              <h3></h3>
+              <p></p>
+              <ul class="tags" aria-label="Technologies"></ul>
               <details>
                 <summary>My contribution</summary>
-                <p>I built the dashboard and log-upload interface for the hackathon prototype.</p>
+                <p></p>
               </details>
               <div class="project-links">
-                <a
-                  class="project-link"
-                  href="https://github.com/harshtayde68-cyber/LogMind-Ai"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="LogMind AI repository on GitHub"
+                <a class="project-link" target="_blank" rel="noopener"
                   ><svg class="icon" aria-hidden="true"><use href="#gh" /></svg> Repository</a
-                ><a
-                  class="project-link demo"
-                  href="https://logmind-ai.web.app/"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="LogMind AI live demo"
+                ><a class="project-link demo" target="_blank" rel="noopener"
                   >Live demo <svg class="icon" aria-hidden="true"><use href="#diagonal" /></svg
                 ></a>
               </div>
             </div>
           </article>
-          <article class="project depth reveal">
-            <a
-              class="preview travelmate"
-              href="https://tripzy-travelmate.onrender.com/"
-              target="_blank"
-              rel="noopener"
-              aria-label="View TravelMate live demo"
-            >
-              <div class="screen">
-                <img
-                  src="assets/travelmate.webp"
-                  width="1200"
-                  height="760"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tripzy’s destination discovery homepage."
-                />
-              </div>
-            </a>
-            <div class="project-copy">
-              <p class="category">Travel planning</p>
-              <h3>TravelMate</h3>
-              <p>
-                Built with my hackathon team, Tripzy brings Indian destinations, local guides, and the
-                TravelMate AI trip planner into one place.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>JavaScript</li>
-                <li>FastAPI</li>
-                <li>LangChain</li>
-              </ul>
-
-              <div class="project-links">
-                <a
-                  class="project-link"
-                  href="https://github.com/harshtayde68-cyber/TravelMate"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="TravelMate repository on GitHub"
-                  ><svg class="icon" aria-hidden="true"><use href="#gh" /></svg> Repository</a
-                ><a
-                  class="project-link demo"
-                  href="https://tripzy-travelmate.onrender.com/"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="TravelMate live demo"
-                  >Live demo <svg class="icon" aria-hidden="true"><use href="#diagonal" /></svg
-                ></a>
-              </div>
-            </div>
-          </article>
-          <article class="project depth reveal">
-            <a
-              class="preview fizzl"
-              href="https://board12-five.vercel.app/"
-              target="_blank"
-              rel="noopener"
-              aria-label="View FIZZL: Tilt Board live demo"
-            >
-              <div class="screen">
-                <img
-                  src="assets/fizzl.webp"
-                  width="1200"
-                  height="760"
-                  loading="lazy"
-                  decoding="async"
-                  alt="The first FIZZL wooden maze, with bottle caps and tilt controls."
-                />
-              </div>
-            </a>
-            <div class="project-copy">
-              <p class="category">Browser game</p>
-              <h3>FIZZL: Tilt Board</h3>
-              <p>
-                A wooden labyrinth in the browser. Guide a marble through 20 boards using a phone’s tilt
-                sensors, a gamepad, or the keyboard.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>JavaScript</li>
-                <li>Canvas</li>
-                <li>Gamepad API</li>
-              </ul>
-
-              <div class="project-links">
-                <a
-                  class="project-link"
-                  href="https://github.com/harshtayde68-cyber/FIZZL-Tilt_Board"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="FIZZL: Tilt Board repository on GitHub"
-                  ><svg class="icon" aria-hidden="true"><use href="#gh" /></svg> Repository</a
-                ><a
-                  class="project-link demo"
-                  href="https://board12-five.vercel.app/"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="FIZZL: Tilt Board live demo"
-                  >Live demo <svg class="icon" aria-hidden="true"><use href="#diagonal" /></svg
-                ></a>
-              </div>
-            </div>
-          </article>
-          <article class="project depth reveal">
-            <a
-              class="preview aster"
-              href="https://github.com/harshtayde68-cyber/Aster"
-              target="_blank"
-              rel="noopener"
-              aria-label="View Aster repository on GitHub"
-            >
-              <div class="screen">
-                <img
-                  src="assets/aster.webp"
-                  width="1200"
-                  height="760"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Aster’s digital asset overview and interactive price chart."
-                />
-              </div>
-            </a>
-            <div class="project-copy">
-              <p class="category">Crypto dashboard</p>
-              <h3>Aster</h3>
-              <p>
-                A digital asset dashboard with interactive charts, a market overview, and a portfolio
-                built around fictional sample data.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-              </ul>
-
-              <div class="project-links">
-                <a
-                  class="project-link"
-                  href="https://github.com/harshtayde68-cyber/Aster"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="Aster repository on GitHub"
-                  ><svg class="icon" aria-hidden="true"><use href="#gh" /></svg> Repository</a
-                >
-              </div>
-            </div>
-          </article>
-          <article class="project depth reveal">
-            <a
-              class="preview studentpay"
-              href="https://studentpay-2326.web.app/"
-              target="_blank"
-              rel="noopener"
-              aria-label="View StudentPay live demo"
-            >
-              <div class="screen">
-                <img
-                  src="assets/studentpay.webp"
-                  width="1200"
-                  height="760"
-                  loading="lazy"
-                  decoding="async"
-                  alt="The StudentPay sign-in interface."
-                />
-              </div>
-            </a>
-            <div class="project-copy">
-              <p class="category">Personal finance</p>
-              <h3>StudentPay</h3>
-              <p>
-                A student expense tracker for recording purchases, setting a monthly budget, and
-                reviewing weekly and monthly spending.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>JavaScript</li>
-                <li>Web Storage</li>
-                <li>Firebase Auth</li>
-              </ul>
-
-              <div class="project-links">
-                <a
-                  class="project-link"
-                  href="https://github.com/harshtayde68-cyber/StudentPay-_Student_expense_tracker"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="StudentPay repository on GitHub"
-                  ><svg class="icon" aria-hidden="true"><use href="#gh" /></svg> Repository</a
-                ><a
-                  class="project-link demo"
-                  href="https://studentpay-2326.web.app/"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="StudentPay live demo"
-                  >Live demo <svg class="icon" aria-hidden="true"><use href="#diagonal" /></svg
-                ></a>
-              </div>
-            </div>
-          </article>
-          <article class="project depth reveal">
-            <a
-              class="preview java"
-              href="https://github.com/harshtayde68-cyber/JAVA_LAB"
-              target="_blank"
-              rel="noopener"
-              aria-label="View Java Lab repository on GitHub"
-            >
-              <div class="code-window" aria-hidden="true">
-                <div class="file-tab">Q2.java</div>
-                <pre><i>Stack</i>&lt;Character&gt; st = <b>new</b> Stack&lt;&gt;();
-
-<b>for</b> (<i>int</i> i = 0; i &lt; s.length(); i++) {
-    st.push(s.charAt(i));
-}</pre>
-              </div>
-            </a>
-            <div class="project-copy">
-              <p class="category">Problem-solving</p>
-              <h3>Java Lab</h3>
-              <p>
-                My Java lab notebook, with small programs for stack operations, string reversal, and
-                balanced bracket checks.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>Java</li>
-                <li>Data structures</li>
-              </ul>
-
-              <div class="project-links">
-                <a
-                  class="project-link"
-                  href="https://github.com/harshtayde68-cyber/JAVA_LAB"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="Java Lab repository on GitHub"
-                  ><svg class="icon" aria-hidden="true"><use href="#gh" /></svg> Repository</a
-                >
-              </div>
-            </div>
-          </article>
-        </div>
+        </template>
       </section>
 
       <section id="skills" class="section wrap">

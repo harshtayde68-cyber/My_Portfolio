@@ -38,6 +38,10 @@ function createProjectCard(template, project) {
   if (project.image) {
     preview.querySelector('.code-window').remove();
     const image = preview.querySelector('img');
+    if (project.image.small) {
+      image.sizes = '(max-width: 575px) 76vw, min(38vw, 500px)';
+      image.srcset = `${project.image.small} 560w, ${project.image.src} 1200w`;
+    }
     image.src = project.image.src;
     image.alt = project.image.alt;
   } else {

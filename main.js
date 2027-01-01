@@ -74,7 +74,10 @@ function init() {
         title.textContent = card.querySelector('h4').textContent;
         image.alt = `Harsh Tayde’s certificate for ${title.textContent}`;
         // Use the full-resolution fallback, even when the card displays a thumbnail.
-        image.src = card.querySelector('img').src;
+        const preview = card.querySelector('img');
+        image.setAttribute('width', preview.getAttribute('width'));
+        image.setAttribute('height', preview.getAttribute('height'));
+        image.src = preview.src;
         original.href = card.href;
         viewer.showModal();
       });

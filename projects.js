@@ -7,6 +7,7 @@ export const projects = [
     previewClass: 'logmind',
     image: {
       src: 'assets/logmind.webp',
+      small: 'assets/logmind-560.webp',
       alt: 'LogMind AI overview with incident counts and severity charts.',
     },
     contribution: 'I built the dashboard and log-upload interface for the hackathon prototype.',
@@ -21,6 +22,7 @@ export const projects = [
     previewClass: 'travelmate',
     image: {
       src: 'assets/travelmate.webp',
+      small: 'assets/travelmate-560.webp',
       alt: 'Tripzy’s destination discovery homepage.',
     },
     repository: 'https://github.com/harshtayde68-cyber/TravelMate',
@@ -34,6 +36,7 @@ export const projects = [
     previewClass: 'fizzl',
     image: {
       src: 'assets/fizzl.webp',
+      small: 'assets/fizzl-560.webp',
       alt: 'The first FIZZL wooden maze, with bottle caps and tilt controls.',
     },
     repository: 'https://github.com/harshtayde68-cyber/FIZZL-Tilt_Board',
@@ -47,6 +50,7 @@ export const projects = [
     previewClass: 'aster',
     image: {
       src: 'assets/aster.webp',
+      small: 'assets/aster-560.webp',
       alt: 'Aster’s digital asset overview and interactive price chart.',
     },
     repository: 'https://github.com/harshtayde68-cyber/Aster',
@@ -59,6 +63,7 @@ export const projects = [
     previewClass: 'studentpay',
     image: {
       src: 'assets/studentpay.webp',
+      small: 'assets/studentpay-560.webp',
       alt: 'The StudentPay sign-in interface.',
     },
     repository: 'https://github.com/harshtayde68-cyber/StudentPay-_Student_expense_tracker',

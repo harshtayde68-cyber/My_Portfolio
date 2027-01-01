@@ -1,11 +1,37 @@
 import { renderCalendar, renderProjects } from './render.js';
 import { clampUnit, formatLocalTime } from './utils.js';
 
+function initTheme(root) {
+  const button = document.querySelector('.theme-toggle');
+  const icon = document.querySelector('link[rel="icon"]');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  function updateControls() {
+    const light = root.dataset.theme === 'light';
+    button.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    icon.href = light ? 'assets/favicon-light.svg' : 'assets/favicon.svg';
+  }
+
+  updateControls();
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    themeColor.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+    updateControls();
+    try {
+      localStorage.setItem('portfolio-theme', root.dataset.theme);
+    } catch {
+      // Switching still works for this page when storage is unavailable.
+    }
+  });
+}
+
 function init() {
   // Insert cards before registering scroll, reveal and pointer handlers.
   renderProjects();
 
   const root = document.documentElement;
+  initTheme(root);
   const header = document.querySelector('.header');
   const nav = document.querySelector('#navigation');
   const toggle = document.querySelector('.menu-toggle');

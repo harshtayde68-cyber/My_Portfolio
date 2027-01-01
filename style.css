@@ -1518,3 +1518,182 @@ footer {
     transition: none !important;
   }
 }
+
+/* Keep the switch in the space between the existing navigation controls. */
+.nav-tools {
+  position: relative;
+}
+.theme-slot {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  translate: 0 -50%;
+}
+.theme-toggle:not([hidden]) {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--steel);
+}
+[data-theme="dark"] .moon,
+[data-theme="light"] .sun {
+  display: none;
+}
+:where(.theme-toggle) {
+  cursor: pointer;
+}
+@media (max-width: 410px) {
+  /* Let the switch stay beside the brand if the other controls wrap. */
+  .nav-tools {
+    display: contents;
+  }
+  .theme-slot {
+    position: static;
+    translate: none;
+    display: flex;
+    justify-content: center;
+    flex: 1 0 16px;
+    min-width: 0;
+    margin-inline: -16px;
+  }
+  .theme-toggle:not([hidden]) {
+    min-width: 0;
+    height: 34px;
+    outline-offset: -1px;
+  }
+  .theme-toggle .icon {
+    width: min(80%, 18px);
+  }
+}
+
+/* Light palette. The original root values remain the dark theme. */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F8F7F2;
+  --panel: #E8E6DF;
+  --raised: var(--panel);
+  --black: var(--bg);
+  --accent: #E5B832;
+  --highlight: var(--accent);
+  --text: #242422;
+  --steel: #393936;
+  --muted: #54544F;
+  --on-accent: var(--text);
+  --line: #24242224;
+  --edge: #24242242;
+  --bevel: inset 0 1px 0 var(--bg), inset 0 -1px 0 var(--line);
+  --key-shadow: var(--bevel), 0 3px 0 var(--line), 0 6px 10px #24242210;
+  --orange-shadow: inset 0 1px 0 #F8F7F266, 0 3px 0 var(--edge), var(--glow);
+  --metal: linear-gradient(115deg, var(--text), var(--muted) 43%, var(--steel) 70%, var(--muted));
+  --surface: linear-gradient(115deg, var(--panel), var(--bg));
+  --calendar-finish: grayscale(1) invert(1) contrast(1.08);
+}
+[data-theme="light"] ::selection {
+  color: var(--text);
+}
+[data-theme="light"] :focus-visible {
+  outline-color: var(--text);
+}
+
+/* Keep small labels readable against warm surfaces. */
+[data-theme="light"] :is(.nav-cta, nav a[aria-current], nav a:hover, .kicker, .category, .demo,
+  .role b, .code-window b, .calendar strong, .education-card > span, .certificate .icon,
+  .certificate-viewer .text-link, .certificate:is(:hover, :focus-visible) .text-link),
+[data-theme="light"].enhanced nav a[aria-current],
+[data-theme="light"] #email-status {
+  color: var(--text);
+}
+[data-theme="light"] :is(.social, .menu-toggle, .certificate-toolbar button):hover {
+  color: var(--text);
+  background: var(--accent);
+}
+[data-theme="light"] :is(.hero-foot a, .text-link, .project-link, .contact-socials a, summary,
+  .certificate-viewer .text-link, .email-options :is(a, button)):hover {
+  color: var(--text);
+  text-decoration: underline var(--accent) 2px;
+  text-underline-offset: 4px;
+}
+[data-theme="light"] .primary:hover {
+  border-color: var(--text);
+}
+[data-theme="light"] .availability {
+  box-shadow: var(--bevel), 0 3px 6px #24242210;
+}
+[data-theme="light"] .portrait {
+  box-shadow: 0 0 0 1px var(--accent), 0 10px 26px var(--edge);
+}
+[data-theme="light"] .depth {
+  background: var(--panel);
+  box-shadow: inset 0 1px 0 var(--bg), 0 3px 0 var(--line), 0 12px 22px -8px var(--line);
+}
+[data-theme="light"] :is(.github-panel, .contact-panel) {
+  background: var(--surface);
+}
+[data-theme="light"] .preview {
+  background: linear-gradient(135deg, var(--bg), var(--panel));
+}
+[data-theme="light"] .preview::before {
+  background: repeating-linear-gradient(135deg, transparent 0 9px, #24242208 9px 10px);
+}
+[data-theme="light"] :is(.screen, .code-window) {
+  border-color: var(--line);
+  box-shadow: -8px 16px 23px var(--line);
+}
+[data-theme="light"] .tags li {
+  background: var(--bg);
+  box-shadow: 0 2px 0 var(--line);
+}
+[data-theme="light"] .calendar {
+  background: var(--bg);
+  box-shadow: inset 0 2px 6px var(--line), 0 1px 0 var(--bg);
+}
+[data-theme="light"] .skill-icon {
+  background: linear-gradient(145deg, var(--bg), var(--raised) 75%);
+}
+[data-theme="light"] .certificate-viewer::backdrop {
+  background: #242422B3;
+}
+@media (max-width: 740px) {
+  [data-theme="light"].enhanced nav {
+    box-shadow: 0 12px 24px var(--line);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover {
+    color: var(--accent);
+    background: var(--raised);
+  }
+  [data-theme="light"] .theme-toggle:hover {
+    color: var(--text);
+    background: var(--accent);
+  }
+  [data-theme="light"] .depth:hover {
+    box-shadow: inset 0 1px 0 var(--bg), 0 4px 0 var(--accent), 0 24px 34px -12px var(--edge);
+  }
+  [data-theme="light"] .depth::after {
+    background: radial-gradient(
+      circle at calc(var(--x) * 100%) calc(var(--y) * 100%),
+      #F8F7F266, #E5B83214 24%, transparent 58%
+    );
+  }
+  [data-theme="light"] .skill:hover .skill-icon {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+}
+@media (min-width: 741px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-theme="light"] {
+    cursor: url('assets/cursor-light.svg') 16 16, auto;
+  }
+  [data-theme="light"] :is(header, main, footer) :is(a, button, summary) {
+    cursor: url('assets/cursor-link-light.svg') 16 16, pointer;
+  }
+  [data-theme="light"] main :is(a.preview, .certificate .preview) {
+    cursor: url('assets/cursor-view-light.svg') 32 46, pointer;
+  }
+}

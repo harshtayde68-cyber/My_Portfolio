@@ -9,7 +9,7 @@ function initTheme(root) {
   function updateControls() {
     const light = root.dataset.theme === 'light';
     button.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-    icon.href = light ? 'assets/favicon-light.svg' : 'assets/favicon.svg';
+    icon.href = light ? 'assets/icons/favicon-light.svg' : 'assets/icons/favicon.svg';
   }
 
   updateControls();

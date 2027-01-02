@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Space Grotesk';
-  src: url('assets/space-grotesk.woff2') format('woff2');
+  src: url('../../assets/fonts/space-grotesk.woff2') format('woff2');
   font-weight: 300 700;
   font-display: swap;
 }
@@ -1164,14 +1164,14 @@ footer {
 }
 @media (min-width: 741px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   html {
-    cursor: url('assets/cursor.svg') 16 16, auto;
+    cursor: url('../../assets/icons/cursor.svg') 16 16, auto;
   }
   :is(header, main, footer) :is(a, button, summary),
   .email-options button {
-    cursor: url('assets/cursor-link.svg') 16 16, pointer;
+    cursor: url('../../assets/icons/cursor-link.svg') 16 16, pointer;
   }
   main :is(a.preview, .certificate .preview) {
-    cursor: url('assets/cursor-view.svg') 32 46, pointer;
+    cursor: url('../../assets/icons/cursor-view.svg') 32 46, pointer;
   }
   :is(p, h1, h2, h3, h4, .tags, .locale):not(a *) {
     cursor: text;
@@ -1688,12 +1688,12 @@ footer {
 }
 @media (min-width: 741px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   html[data-theme="light"] {
-    cursor: url('assets/cursor-light.svg') 16 16, auto;
+    cursor: url('../../assets/icons/cursor-light.svg') 16 16, auto;
   }
   [data-theme="light"] :is(header, main, footer) :is(a, button, summary) {
-    cursor: url('assets/cursor-link-light.svg') 16 16, pointer;
+    cursor: url('../../assets/icons/cursor-link-light.svg') 16 16, pointer;
   }
   [data-theme="light"] main :is(a.preview, .certificate .preview) {
-    cursor: url('assets/cursor-view-light.svg') 32 46, pointer;
+    cursor: url('../../assets/icons/cursor-view-light.svg') 32 46, pointer;
   }
 }

@@ -2,7 +2,7 @@
   "name": "harsh-tayde-portfolio",
   "private": true,
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node scripts/build.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2"

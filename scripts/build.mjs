@@ -3,15 +3,27 @@ import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } 
 import { parse } from 'node:path';
 import { build, transform } from 'esbuild';
 
-const output = new URL('./dist/', import.meta.url);
+const output = new URL('../dist/', import.meta.url);
 rmSync(output, { recursive: true, force: true });
 mkdirSync(new URL('static/', output), { recursive: true });
 
-// Keep the original public URLs usable for shared files and older cached pages.
-cpSync('assets', new URL('assets/', output), { recursive: true, filter: (path) => !path.includes('/.') });
-for (const file of ['robots.txt', 'sitemap.xml', 'style.css', 'main.js', 'projects.js', 'render.js', 'utils.js']) {
+for (const file of ['robots.txt', 'sitemap.xml']) {
   copyFileSync(file, new URL(file, output));
 }
+const publicAssets = new URL('assets/', output);
+const copyOptions = { recursive: true, filter: (path) => !path.includes('/.') };
+cpSync('assets', publicAssets, copyOptions);
+
+// Preserve the old flat URLs for shared files and cached pages.
+for (const group of ['fonts', 'hero', 'icons', 'projects']) {
+  cpSync(`assets/${group}`, publicAssets, copyOptions);
+}
+for (const file of ['main.js', 'projects.js', 'render.js', 'utils.js']) {
+  copyFileSync(`src/js/${file}`, new URL(file, output));
+}
+// Both the standalone stylesheet and the inline version resolve URLs from the site root.
+const stylesheet = readFileSync('src/css/style.css', 'utf8').replaceAll('../../assets/', 'assets/');
+writeFileSync(new URL('style.css', output), stylesheet);
 
 function fingerprint(path, bytes) {
   const { name, ext } = parse(path);
@@ -32,22 +44,22 @@ function versionAssets(text) {
 }
 
 const bundle = await build({
-  entryPoints: ['main.js'],
+  entryPoints: ['src/js/main.js'],
   bundle: true,
   format: 'esm',
   minify: true,
   write: false,
 });
 const script = fingerprint('main.js', versionAssets(bundle.outputFiles[0].text));
-const css = await transform(versionAssets(readFileSync('style.css', 'utf8')), {
+const css = await transform(versionAssets(stylesheet), {
   loader: 'css',
   minifyWhitespace: true,
 });
 
 // The complete stylesheet is small enough to inline without splitting responsive rules.
 const html = readFileSync('index.html', 'utf8')
-  .replace('<link rel="stylesheet" href="style.css" />', () => `<style>${css.code}</style>`)
+  .replace('<link rel="stylesheet" href="src/css/style.css" />', () => `<style>${css.code}</style>`)
   .replace(/ *<link rel="modulepreload" [^>]+>\n/g, '')
-  .replace('src="./main.js"', `src="${script}"`);
+  .replace('src="./src/js/main.js"', `src="${script}"`);
 writeFileSync(new URL('index.html', output), versionAssets(html));
 console.log(`Built dist/ with ${assets.size} fingerprinted assets and ${script}`);

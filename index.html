@@ -19,8 +19,8 @@
     <meta property="og:url" content="https://harsh-tayde.web.app/" />
     <meta property="og:image" content="https://harsh-tayde.web.app/assets/harsh-tayde.jpg" />
     <meta name="twitter:card" content="summary" />
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       // Reserve the compact mobile header before the module graph loads.
       document.documentElement.classList.add('enhanced');
@@ -34,11 +34,11 @@
         // Keep the default when site storage is blocked.
       }
     </script>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="modulepreload" href="./render.js" />
-    <link rel="modulepreload" href="./utils.js" />
-    <link rel="modulepreload" href="./projects.js" />
-    <script type="module" src="./main.js" onerror="document.documentElement.classList.remove('enhanced')"></script>
+    <link rel="stylesheet" href="src/css/style.css" />
+    <link rel="modulepreload" href="./src/js/render.js" />
+    <link rel="modulepreload" href="./src/js/utils.js" />
+    <link rel="modulepreload" href="./src/js/projects.js" />
+    <script type="module" src="./src/js/main.js" onerror="document.documentElement.classList.remove('enhanced')"></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -176,12 +176,12 @@
               <picture>
                 <source
                   type="image/avif"
-                  srcset="assets/torus-knot-576.avif 576w, assets/torus-knot-1152.avif 1152w"
+                  srcset="assets/hero/torus-knot-576.avif 576w, assets/hero/torus-knot-1152.avif 1152w"
                   sizes="(max-width: 740px) min(79vw, 373px), min(43vw, 560px)"
                 />
                 <img
-                  src="assets/torus-knot.webp"
-                  srcset="assets/torus-knot-720.webp 720w, assets/torus-knot.webp 1152w"
+                  src="assets/hero/torus-knot.webp"
+                  srcset="assets/hero/torus-knot-720.webp 720w, assets/hero/torus-knot.webp 1152w"
                   sizes="(max-width: 740px) min(79vw, 373px), min(43vw, 560px)"
                   width="1152"
                   height="1152"
@@ -195,12 +195,12 @@
             <picture class="portrait">
               <source
                 type="image/avif"
-                srcset="assets/portrait-640.avif 640w, assets/portrait-1087.avif 1087w"
+                srcset="assets/hero/portrait-640.avif 640w, assets/hero/portrait-1087.avif 1087w"
                 sizes="(max-width: 740px) min(82vw, 387px), min(45vw, 580px)"
               />
               <img
-                src="assets/portrait-1087.webp"
-                srcset="assets/portrait-640.webp 640w, assets/portrait-1087.webp 1087w"
+                src="assets/hero/portrait-1087.webp"
+                srcset="assets/hero/portrait-640.webp 640w, assets/hero/portrait-1087.webp 1087w"
                 sizes="(max-width: 740px) min(82vw, 387px), min(45vw, 580px)"
                 alt="Harsh Tayde"
                 width="1087"
